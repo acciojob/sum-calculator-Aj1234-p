@@ -3,12 +3,13 @@ import React, { useEffect, useState } from "react";
 import './../styles/App.css';
 
 const App = () => {
-  const [val,setVal] = useState(0);
-  const [sum,setSum] = useState(0);
+  let [val,setVal] = useState(0);
+  let [sum,setSum] = useState(0);
   useEffect(()=>{
      function recalculateSum(){
        return new Promise(resolve=>{
-          resolve(sum+val);
+          sum+=val;
+          resolve(sum);
        })
      }
      recalculateSum()
