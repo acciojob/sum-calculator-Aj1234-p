@@ -1,21 +1,19 @@
-
-import React, { useEffect, useState } from "react";
-import './../styles/App.css';
+import { useMemo, useState } from "react";
 
 const App = () => {
-  let [val,setVal] = useState(0);
-  let [sum,setSum] = useState(0);
-  useEffect(()=>{
+  const [val,setVal] = useState(0);
+  const [sum,setSum] = useState(0);
+  useMemo(()=>{
      function recalculateSum(){
        return new Promise(resolve=>{
-          sum+=val;
           resolve(sum);
        })
      }
      recalculateSum()
      .then((data)=>{
-      setSum(data);
+      setSum(data+val);
      })
+     console.log("renders");
   },[val]);
   function handleValue(e){
     setVal(parseInt(e.target.value));
@@ -29,4 +27,4 @@ const App = () => {
   )
 }
 
-export default App
+export default App;
