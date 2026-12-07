@@ -1,26 +1,24 @@
-import { useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 
 const App = () => {
   const [val,setVal] = useState(0);
   const [sum,setSum] = useState(0);
-  useMemo(()=>{
-     function recalculateSum(){
-       return new Promise(resolve=>{
-          resolve(sum);
-       })
-     }
-     recalculateSum()
-     .then((data)=>{
-      setSum(data+val);
-     })
-     console.log("renders");
+  
+  useEffect(()=>{
+     let ignore = false;
+     async function recalculateSum(){
+         const added = await new Promise((resolve)=> setTimeout(()=> resolve(val),500));
+         if(!ignore) setSum((prev)=> prev+added);
+      }
+        recalculateSum();
+        return ()=> {ignore:true};
   },[val]);
+
   function handleValue(e){
     setVal(parseInt(e.target.value));
   }
   return (
     <div>
-        {/* Do not remove the main div */}
         <input type="number" value={val} onChange={handleValue}/>
         <p>Sum: {sum}</p>
     </div>
@@ -28,3 +26,6 @@ const App = () => {
 }
 
 export default App;
+
+
+
