@@ -1,6 +1,5 @@
 
-import React, { useEffect, useState } from "react";
-import './../styles/App.css';
+import { useEffect, useState } from "react";
 
 const App = () => {
   let [val,setVal] = useState(0);
@@ -8,18 +7,18 @@ const App = () => {
   useEffect(()=>{
      function recalculateSum(){
        return new Promise(resolve=>{
-          sum+=val;
           resolve(sum);
        })
      }
      recalculateSum()
      .then((data)=>{
-      setSum(data);
+      setSum(data+val);
      })
   },[val]);
   function handleValue(e){
     setVal(parseInt(e.target.value));
   }
+  console.log("render");
   return (
     <div>
         {/* Do not remove the main div */}
@@ -29,4 +28,4 @@ const App = () => {
   )
 }
 
-export default App
+export default App;
