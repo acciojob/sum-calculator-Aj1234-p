@@ -11,7 +11,7 @@ const App = () => {
          if(!ignore) setSum((prev)=> prev+added);
       }
         recalculateSum();
-        return ()=> {ignore:true};
+        return ()=> {ignore=true};
   },[val]);
 
   function handleValue(e){
