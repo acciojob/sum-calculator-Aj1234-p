@@ -29,6 +29,7 @@
 
 
 
+
 import { useEffect, useState } from "react";
 function App(){
   const [val,setVal] = useState(0);
@@ -37,7 +38,7 @@ function App(){
   useEffect(()=>{
     async function recalculateSum(){
        const data = await new Promise((resolve)=> {
-        const newSum = 0;
+        let newSum = 0;
          for(let i=0;i<valArr.length;i++) {
            newSum+=valArr[i];
          }
