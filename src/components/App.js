@@ -44,7 +44,6 @@ function App(){
          resolve(newSum);
        })
        setSum(data);
-       setValArr(data)
     }
     recalculateSum();
 
