@@ -1,21 +1,23 @@
 import { useEffect, useState } from "react";
-
-const App = () => {
-  const [val,setVal] = useState(0);
+function App(){
+  const [valArr,setValArr] = useState([]);
   const [sum,setSum] = useState(0);
-  
   useEffect(()=>{
-     let ignore = false;
-     async function recalculateSum(){
-         const added = await new Promise((resolve)=> setTimeout(()=> resolve(val),500));
-         if(!ignore) setSum((prev)=> prev+added);
-      }
-        recalculateSum();
-        return ()=> {ignore=true};
-  },[val]);
-
+    async function recalculateSum(){
+       const data = await new Promise((resolve)=> {
+        const newSum = 0;
+         for(let i=0;i<valArr.length;i++) {
+           newSum+=valArr[i];
+         }
+         resolve(newSum);
+       })
+       setSum(data);
+    }
+    recalculateSum();
+  },[valArr]);
   function handleValue(e){
-    setVal(parseInt(e.target.value));
+    console.log("input array ",valArr);
+    setValArr(prev => [...prev,parseInt(e.target.value)]);
   }
   return (
     <div>
@@ -24,8 +26,4 @@ const App = () => {
     </div>
   )
 }
-
 export default App;
-
-
-
