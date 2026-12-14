@@ -16,11 +16,12 @@ function App(){
        setSum(data);
     }
     recalculateSum();
+
   },[valArr]);
   function handleValue(e){
-    console.log("input array ",valArr);
-    setVal(parseInt(e.target.value))
-    setValArr(prev => [...prev,val]);
+    const num = parseInt(e.target.value) || 0;
+    setVal(num);
+    setValArr((prev) => [...prev, num]);
   }
   return (
     <div>
